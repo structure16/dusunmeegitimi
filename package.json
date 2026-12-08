@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "media:download": "node scripts/download-media.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
