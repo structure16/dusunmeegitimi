@@ -1,15 +1,21 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import items from "../../data/content.json";
+import media from "../../data/media.json";
 export function getStaticPaths() {
   return items.filter((item) => item.status === "publish").map((item) => ({ params: { slug: item.slug }, props: { item } }));
 }
 const { item } = Astro.props;
+const featured = media.find((asset) => asset.id === item.featured_media);
+const body = media.reduce((html, asset) => html.split(asset.url).join(`/images/${asset.file}`), item.content);
+const title = `${item.title} | Bireyler ve Topluluklarla Düşünme Eğitimi`;
 ---
-<BaseLayout title={`${item.title} | Bireyler ve Topluluklarla Düşünme Eğitimi`} description={item.excerpt}>
+<BaseLayout title={title} description={item.excerpt || item.title}>
   <article class="content">
     <div class="eyebrow">{item.type === "page" ? "Sayfa" : "Yazı"}</div>
     <h1>{item.title}</h1>
-    <div set:html={item.content} />
+    {featured && <img class="featured" src={`/images/${featured.file}`} alt={featured.alt} loading="eager" />}
+    {item.type === "post" && <p class="date">{new Date(item.date).toLocaleDateString("tr-TR")}</p>}
+    <div set:html={body} />
   </article>
 </BaseLayout>
