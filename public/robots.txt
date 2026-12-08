@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dusunmeegitimi.com.tr/sitemap-index.xml
