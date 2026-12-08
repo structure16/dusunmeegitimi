@@ -1,7 +1,7 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import items from "../../data/content.json";
-import media from "../../data/media.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import items from "../data/content.json";
+import media from "../data/media.json";
 export function getStaticPaths() {
   return items.filter((item) => item.status === "publish").map((item) => ({ params: { slug: item.slug }, props: { item } }));
 }
