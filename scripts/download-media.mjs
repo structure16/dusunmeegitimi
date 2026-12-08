@@ -7,7 +7,7 @@ let failed = 0;
 
 async function download(asset) {
   try {
-    const response = await fetch(asset.url, { redirect: "follow" });
+    const response = await fetch(asset.url, { redirect: "follow", signal: AbortSignal.timeout(20000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const bytes = new Uint8Array(await response.arrayBuffer());
     await writeFile(`public/images/${asset.file}`, bytes);
@@ -19,7 +19,7 @@ async function download(asset) {
   }
 }
 
-for (let i = 0; i < media.length; i += 5) {
-  await Promise.all(media.slice(i, i + 5).map(download));
+for (let i = 0; i < media.length; i += 10) {
+  await Promise.all(media.slice(i, i + 10).map(download));
 }
 console.log(`Media download complete: ${downloaded} downloaded, ${failed} unavailable.`);
