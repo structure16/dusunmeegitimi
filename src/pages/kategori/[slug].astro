@@ -1,7 +1,7 @@
 ---
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import categories from "../../../data/categories.json";
-import items from "../../../data/content.json";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import categories from "../../data/categories.json";
+import items from "../../data/content.json";
 export function getStaticPaths() {
   return categories.map((category) => ({ params: { slug: category.slug }, props: { category } }));
 }
