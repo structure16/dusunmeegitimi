@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import categories from "../../data/categories.json";
+import items from "../../data/content.json";
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
+const { category } = Astro.props;
+const posts = items.filter((item) => item.status === "publish" && item.type === "post" && (item.categories ?? []).includes(category.id));
+---
+<BaseLayout title={`${category.name} | Bireyler ve Topluluklarla Düşünme Eğitimi`} description={category.description || `${category.name} kategorisindeki yazılar.`}>
+  <div class="wrap">
+    <section class="hero"><div class="eyebrow">Kategori</div><h1>{category.name}</h1></section>
+    <section class="cards">{posts.map((post)=><article class="card"><div class="date">{new Date(post.date).toLocaleDateString("tr-TR")}</div><h2><a href={new URL(post.url).pathname}>{post.title}</a></h2><p>{post.excerpt}</p><a class="more" href={new URL(post.url).pathname}>Yazıyı oku →</a></article>)}</section>
+  </div>
+</BaseLayout>

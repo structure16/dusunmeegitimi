@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import items from "../data/content.json";
+const posts = items.filter((item) => item.type === "post" && item.status === "publish").sort((a,b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+---
+<BaseLayout title="Bireyler ve Topluluklarla Düşünme Eğitimi" description="Düşünme eğitimi, P4C, felsefi danışmanlık ve topluluklarla düşünme üzerine çalışmalar.">
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Düşünmek birlikte mümkün</div>
+      <h1>Bireyler ve Topluluklarla Düşünme Eğitimi</h1>
+      <p class="lead">Eğitim bir vazoyu suyla doldurmak değil, bir çiçeğe kendi tarzında büyüyebilmesi için yardımcı olmaktır.</p>
+    </section>
+    <section aria-label="Son yazılar" class="cards">
+      {posts.map((post) => <article class="card">
+        <div class="date">{new Date(post.date).toLocaleDateString("tr-TR")}</div>
+        <h2><a href={new URL(post.url).pathname}>{post.title}</a></h2>
+        <p>{post.excerpt}</p>
+        <a class="more" href={new URL(post.url).pathname}>Yazıyı oku →</a>
+      </article>)}
+    </section>
+  </div>
+</BaseLayout>

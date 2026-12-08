@@ -1,0 +1,29 @@
+[
+  {
+    "id": 5,
+    "name": "Düşünme Eğitimi",
+    "slug": "dusunme-egitimi",
+    "description": "",
+    "parent": 0,
+    "count": 2,
+    "link": "https://dusunmeegitimi.com.tr/kategori/dusunme-egitimi/"
+  },
+  {
+    "id": 4,
+    "name": "Felsefe",
+    "slug": "felsefe",
+    "description": "",
+    "parent": 0,
+    "count": 1,
+    "link": "https://dusunmeegitimi.com.tr/kategori/felsefe/"
+  },
+  {
+    "id": 1,
+    "name": "Genel",
+    "slug": "genel",
+    "description": "",
+    "parent": 0,
+    "count": 4,
+    "link": "https://dusunmeegitimi.com.tr/kategori/genel/"
+  }
+]

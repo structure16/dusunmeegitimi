@@ -1,29 +1,21 @@
 # Düşünme Eğitimi
 
-Astro + TypeScript tabanlı, statik ve hızlı web sitesi.
+Astro + TypeScript static website migration for https://dusunmeegitimi.com.tr.
 
-## Geliştirme
-
-```bash
-bun install
-bun run dev
-```
-
-## Üretim derlemesi
+## Development
 
 ```bash
-bun run build
-bun run preview
+npm install
+npm run dev
 ```
 
-## Yayınlama
+## Build
 
-Proje Cloudflare Pages üzerinde yayınlanacak şekilde hazırlanır:
-- Build command: `bun run build`
-- Build output directory: `dist`
+```bash
+npm run media:download
+npm run build
+```
 
-Alan adı ve DNS, yeni site test edilip onaylanana kadar mevcut hosting üzerinde kalmalıdır.
+Original published WordPress pages and posts are preserved in `src/data/content.json`. Draft items remain in the archive data but are not published. Media inventory is in `src/data/media.json`; download the original assets before building so article images are served locally.
 
-## İçerik taşıma
-
-WordPress XML dışa aktarımı ve medya arşivi henüz alınmadı. Gerçek sayfa/yazı içerikleri, kalıcı bağlantılar ve görseller bu dosyalar incelendikten sonra aktarılacaktır.
+The production domain and original WordPress permalink paths are retained. Do not switch DNS until the preview has passed content, media, mobile, accessibility and SEO checks.

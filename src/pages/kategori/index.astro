@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import categories from "../../data/categories.json";
+---
+<BaseLayout title="Kategoriler | Bireyler ve Topluluklarla Düşünme Eğitimi" description="Düşünme eğitimi ve felsefe yazılarını kategorilere göre keşfedin.">
+  <div class="wrap">
+    <section class="hero"><div class="eyebrow">Arşiv</div><h1>Kategoriler</h1><p class="lead">Yazıları konu başlıklarına göre keşfedin.</p></section>
+    <section class="cards">{categories.map((category)=><article class="card"><h2><a href={`/kategori/${category.slug}/`}>{category.name}</a></h2><p>{category.count} yazı</p></article>)}</section>
+  </div>
+</BaseLayout>
