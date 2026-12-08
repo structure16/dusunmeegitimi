@@ -198,5 +198,36 @@
     "tags": [],
     "featured_media": 154,
     "sticky": true
+  },
+  {
+    "id": 2,
+    "slug": "sample-page",
+    "status": "draft",
+    "type": "page",
+    "date": "2023-01-07T20:29:54",
+    "modified": "2023-01-08T14:13:58",
+    "url": "https://dusunmeegitimi.com.tr/?page_id=2",
+    "title": "Sample Page",
+    "content": "<!-- wp:paragraph -->\n<p>This is an example page. It's different from a blog post because it will stay in one place and will show up in your site navigation (in most themes). Most people start with an About page that introduces them to potential site visitors. It might say something like this:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>Hi there! I'm a bike messenger by day, aspiring actor by night, and this is my website. I live in Los Angeles, have a great dog named Jack, and I like piña coladas. (And gettin' caught in the rain.)</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>...or something like this:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>The XYZ Doohickey Company was founded in 1971, and has been providing quality doohickeys to the public ever since. Located in Gotham City, XYZ employs over 2,000 people and does all kinds of awesome things for the Gotham community.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>As a new WordPress user, you should go to <a href=\"http://dusunmeegitimi.com.tr/wp-admin/\">your dashboard</a> to delete this page and create new pages for your content. Have fun!</p>\n<!-- /wp:paragraph -->",
+    "excerpt": "",
+    "featured_media": 0
+  },
+  {
+    "id": 1,
+    "slug": "hello-world",
+    "status": "draft",
+    "type": "post",
+    "date": "2023-01-07T20:29:54",
+    "modified": "2023-01-08T14:25:04",
+    "url": "https://dusunmeegitimi.com.tr/?p=1",
+    "title": "Hello world!",
+    "content": "<!-- wp:paragraph -->\n<p>Welcome to WordPress. This is your first post. Edit or delete it, then start writing!</p>\n<!-- /wp:paragraph -->",
+    "excerpt": "",
+    "categories": [
+      1
+    ],
+    "tags": [],
+    "featured_media": 0,
+    "sticky": false
   }
 ]
